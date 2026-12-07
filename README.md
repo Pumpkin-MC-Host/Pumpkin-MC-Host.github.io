@@ -1,45 +1,45 @@
-# PumpkinMC Host — veröffentlichte Seite
+# PumpkinMC Host — published site
 
-## Hier anschauen
+## Where to view it
 
 **https://www.pumpkinmchost.dpdns.org/**
 
-| Was | Adresse |
+| What | Address |
 | --- | --- |
-| Öffentliche Seite | https://www.pumpkinmchost.dpdns.org/ |
-| GitHub-Pages-Adresse (leitet auf die Domain um) | https://pumpkin-mc-host.github.io/ |
-| WASM-Paket, direkter Download | https://www.pumpkinmchost.dpdns.org/wasm/pumpkin-web-pkg.zip |
+| Public site | https://www.pumpkinmchost.dpdns.org/ |
+| GitHub Pages address (redirects to the domain) | https://pumpkin-mc-host.github.io/ |
+| WASM package, direct download | https://www.pumpkinmchost.dpdns.org/wasm/pumpkin-web-pkg.zip |
 
-Quellcode und Entwicklung: https://github.com/MundoFahrer-AI/pumpkin-mc-host
+Source code and development: https://github.com/MundoFahrer-AI/pumpkin-mc-host
 
-## Was in diesem Repository liegt
+## What this repository contains
 
-Dieses Repository enthält **nur das veröffentlichte Ergebnis**, nicht den Quellcode.
+This repository holds **the published output only**, not the source code.
 
-- Branch `main`: nur diese README.
-- Branch `gh-pages`: der komplette, von GitHub Pages ausgelieferte Dateibaum
+- Branch `main`: this README only.
+- Branch `gh-pages`: the complete file tree served by GitHub Pages
   (`index.html`, `assets/`, `wasm/`, `oauth/`, `CNAME`, `.nojekyll`).
 
-## Bitte `gh-pages` nicht von Hand bearbeiten
+## Do not edit `gh-pages` by hand
 
-Der Deploy in `MundoFahrer-AI/pumpkin-mc-host` baut den Branch mit
-`force_orphan: true` komplett neu. Jede manuelle Änderung an `gh-pages`
-verschwindet beim nächsten Deploy.
+The deploy workflow in `MundoFahrer-AI/pumpkin-mc-host` rebuilds that branch
+with `force_orphan: true`. Every manual change to `gh-pages` disappears on the
+next deploy.
 
-Das gilt auch für die `CNAME`-Datei: sie wird seit Commit `bc4e7f9` aus
-`public/CNAME` des Quellrepositories erzeugt und bei jedem Deploy mit
-ausgeliefert. Die Domain muss daher **nicht** mehr hier gepflegt werden.
+That includes the `CNAME` file: since commit `bc4e7f9` it is generated from
+`public/CNAME` in the source repository and shipped with every deploy. The
+domain therefore no longer needs to be maintained here.
 
-## Welche Version gerade live ist
+## Which version is currently live
 
-Die Commit-Nachricht auf `gh-pages` nennt den Quell-Commit, aus dem der Stand
-gebaut wurde:
+The commit message on `gh-pages` names the source commit the site was built
+from:
 
 ```bash
 git ls-remote https://github.com/Pumpkin-MC-Host/Pumpkin-MC-Host.github.io.git gh-pages
 ```
 
-Prüfen, ob die Seite und das Paket erreichbar sind:
+Check that the site and the package are reachable:
 
 ```bash
 curl -sSL -o /dev/null -w '%{http_code}\n' https://www.pumpkinmchost.dpdns.org/
