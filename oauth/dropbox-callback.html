@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Dropbox-Anmeldung</title>
+  </head>
+  <body style="font-family: system-ui, -apple-system, sans-serif; padding: 24px; background: #f8fafc; color: #0f172a;">
+    <p id="status">Dropbox-Anmeldung wird abgeschlossen…</p>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var payload = {
+          type: 'OAUTH_DROPBOX_CALLBACK',
+          code: params.get('code') || '',
+          state: params.get('state') || '',
+          error: params.get('error') || '',
+          errorDescription: params.get('error_description') || ''
+        };
+
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage(payload, window.location.origin);
+          window.close();
+        } else {
+          var el = document.getElementById('status');
+          if (el) {
+            el.textContent =
+              'Kein Hauptfenster gefunden. Bitte schließe dieses Fenster und starte die Verbindung erneut.';
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

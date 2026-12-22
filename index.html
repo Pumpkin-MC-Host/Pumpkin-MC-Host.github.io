@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- frame-ancestors and sandbox are ignored in meta CSP; GitHub Pages does not expose custom HTTP headers, so they are intentionally omitted here. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>PumpkinMC Host — Minecraft Server in Your Browser</title>
+    <meta
+      name="description"
+      content="Run a Minecraft Java Edition server directly inside a browser tab with local OPFS storage, encrypted cloud sync, and peer-to-peer chunk replication."
+    />
+    <link rel="canonical" href="https://www.pumpkinmchost.dpdns.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PumpkinMC Host" />
+    <meta property="og:title" content="PumpkinMC Host — Minecraft Server in Your Browser" />
+    <meta
+      property="og:description"
+      content="Run a Minecraft Java Edition server directly inside a browser tab with local OPFS storage, encrypted cloud sync, and peer-to-peer chunk replication."
+    />
+    <meta property="og:url" content="https://www.pumpkinmchost.dpdns.org/" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/">PumpkinMC Host</a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="/docs/">Documentation</a>
+          <a class="nav-cta" href="/app/">Launch App</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>PumpkinMC <span>Host</span></h1>
+        <p class="lead">
+          A Minecraft Java Edition server running directly inside your browser tab, with zero
+          dedicated host setup. Worlds live locally in your browser via OPFS and stay synced across
+          devices through client-side encrypted cloud storage.
+        </p>
+        <div class="actions">
+          <a class="cta" href="/app/">Launch App</a>
+          <a class="secondary" href="/docs/">Documentation</a>
+        </div>
+      </section>
+
+      <section class="pillars" aria-labelledby="architecture-heading">
+        <h2 id="architecture-heading" class="section-heading">Core Architecture</h2>
+        <ul class="pillar-list">
+          <li class="pillar">
+            <h3>Browser Server</h3>
+            <p>
+              The server runtime executes inside a dedicated Web Worker in your browser tab using
+              WebAssembly. Players connect over a stateless TCP-to-WebSocket relay without needing
+              VPS root access, local server installers, or port forwarding.
+            </p>
+          </li>
+          <li class="pillar">
+            <h3>Encrypted Cloud</h3>
+            <p>
+              World data, server configuration, and member records are encrypted in the browser
+              using PMB2 before upload. Your Google Drive or Dropbox account stores only encrypted
+              archives and signed metadata.
+            </p>
+          </li>
+          <li class="pillar">
+            <h3>P2P Sync</h3>
+            <p>
+              Standby browser tabs and invited co-hosts replicate active world deltas over WebRTC
+              data channels every second. When the current host steps down or disconnects, a
+              standby tab takes over cleanly without losing recent chunks.
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <p class="footer-brand">PumpkinMC Host</p>
+        <p class="footer-note">
+          Private hobby project provided as-is without warranty. No telemetry, no tracking, and no
+          server-side world storage.
+        </p>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/app/">Launch App</a>
+          <a href="/docs/">Documentation</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

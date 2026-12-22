@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "upstream": {
+    "repository": "https://github.com/Pumpkin-MC/Pumpkin",
+    "tag": "0.3.0+26.4-26.70",
+    "commit": "6f6321a824462476d958f854b29c11bf005e6993"
+  },
+  "fork": {
+    "repository": "git@github.com:MundoFahrer-AI/pumpkin-wasm.git",
+    "commit": "68a45684ef000d4abb7c359a0d93ce05d874cfce",
+    "patchSet": {
+      "series": "docs/patches/pumpkin/wasm-v1/series.toml",
+      "sha256": "1507b7eca247b92e28bff106c8443ffd1ca319199f731673c11d30886c1f25e6",
+      "inputs": [
+        "docs/patches/pumpkin/wasm-v1/01-platform-time-foundations.patch",
+        "docs/patches/pumpkin/wasm-v1/02-runtime-and-task-execution.patch",
+        "docs/patches/pumpkin/wasm-v1/03-vfs-and-world-storage.patch",
+        "docs/patches/pumpkin/wasm-v1/04-java-transport-and-authentication.patch",
+        "docs/patches/pumpkin/wasm-v1/05-native-subsystems-and-browser-gating.patch",
+        "docs/patches/pumpkin/wasm-v1/06-pumpkin-web-browser-adapter.patch",
+        "docs/patches/pumpkin/wasm-v1/07-remaining-runtime-compatibility.patch",
+        "docs/patches/vendor-pumpkin-chunk-delta-hook.real.patch"
+      ]
+    },
+    "integration": {
+      "commit": "e8baaad2eb315d619ea625016f263a22f1317fcf",
+      "parents": [
+        "d441c7c5597349404074f2c82270ca2cd6bc2331",
+        "6f6321a824462476d958f854b29c11bf005e6993"
+      ],
+      "diffSha256": "ef3360293de989ce53add8ad2d964c06674bed6ff600b6d936ce578e5e7e9199"
+    }
+  },
+  "minecraft": {
+    "edition": "java",
+    "version": "26.4",
+    "protocol": 778,
+    "supportedProtocols": [
+      778
+    ],
+    "statusReportProtocols": [
+      778
+    ]
+  },
+  "pumpkin": {
+    "packageVersion": "0.3.0+26.4-26.70"
+  },
+  "artifact": {
+    "file": "pumpkin-web-pkg.zip",
+    "sha256": "e70c152d10456a9cb83df59811bdfc0679e7d3db78fb9e587ec4752acfb2cb2e",
+    "bytes": 12786082
+  },
+  "generatedFrom": {
+    "packetSource": "vendor/pumpkin/crates/pumpkin-data/src/generated/packet.rs",
+    "versionSource": "vendor/pumpkin/crates/pumpkin-util/src/version.rs",
+    "workspaceManifest": "vendor/pumpkin/Cargo.toml",
+    "releaseSource": "docs/pumpkin-release-source.toml"
+  }
+}
